@@ -10,7 +10,7 @@ export default function Avatar() {
   if (!session) return null;
 
   return (
-    <Link href="/profile" className="avatar">
+    <Link href="/reservations/profile" className="avatar">
       <Image
         src={session.user.image}
         fill
