@@ -1,0 +1,218 @@
+/* =====================================
+   CALENDAR - WildNest
+===================================== */
+
+.calendar {
+  background: var(--color-primary-gradient-btn);
+}
+
+.calendar-container {
+  width: fit-content;
+  padding: 20px;
+}
+
+/* ---------- React Day Picker Customization ---------- */
+.rdp-root {
+  --rdp-accent-color: var(--color-secondary-dark, #b5835a);
+  --rdp-accent-background-color: var(--color-background-dark, #32524c);
+  --rdp-selected-border: 2px solid var(--color-background-dark, #32524c);
+  --rdp-today-color: var(--color-secondary-dark, #b5835a);
+  --rdp-dropdown-gap: 1rem;
+  --rdp-range_middle-color: rgba(212, 163, 115, 0.2);
+  --rdp-range_start-color: var(--color-heading, #ffffff);
+}
+
+.rdp-caption_label {
+  color: var(--color-secondary, #d4a373);
+  font-weight: 700;
+}
+
+.rdp-weekday {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-secondary-dark, #b5835a);
+}
+
+.rdp-today:not(.rdp-outside) {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--color-secondary, #d4a373);
+}
+
+.rdp-day_selected {
+  background: var(--color-secondary, #d4a373) !important;
+  color: var(--color-background, #081b1b) !important;
+}
+
+.rdp-day_range_middle {
+  background: rgba(212, 163, 115, 0.2) !important;
+}
+
+/* ---------- Calendar Footer ---------- */
+.calendar_footer {
+  padding: 20px 25px;
+  background: var(--color-secondary-dark, #b5835a);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.calendar_footer-price-discount {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendar_footer-price {
+  color: var(--color-text-inverse, #181818);
+  font-weight: 700;
+  font-size: 1.4rem;
+  opacity: 0.9;
+}
+
+.calendar_footer-discount {
+  color: var(--color-background, #081b1b);
+  opacity: 0.7;
+  text-decoration: line-through;
+  font-weight: 600;
+  font-size: 1rem;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--border-radius-sm, 8px);
+}
+
+.calendar_footer-button {
+  all: unset;
+  background-color: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-background, #081b1b);
+  border: 2px solid var(--color-text-inverse, #181818);
+  opacity: 0.8;
+  padding: 5px 18px;
+  border-radius: var(--border-radius-full, 9999px);
+  cursor: pointer;
+  transition: var(--transition-base, 0.3s ease);
+}
+
+.calendar_footer-button:hover {
+  background: var(--color-background, #081b1b);
+  color: var(--color-heading, #ffffff);
+  opacity: 1;
+}
+
+.calendar_footer-nights {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.calendar_footer-nights p:nth-child(1) {
+  color: var(--color-background, #081b1b);
+  opacity: 0.7;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.calendar_footer-nights p:nth-child(2) {
+  color: var(--color-background, #081b1b);
+  opacity: 0.9;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.calendar_footer-totalCost {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  opacity: 0.9;
+}
+
+.calendar_footer-totalCost p:nth-child(1) {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--color-background, #081b1b);
+}
+
+.calendar_footer-totalCost p:nth-child(2) {
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--color-background, #081b1b);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1024px) {
+  .calendar-container {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: 12px;
+    width: 100%;
+  }
+
+  .rdp-root {
+    --rdp-cell-size: 38px;
+    --rdp-caption-font-size: 14px;
+  }
+
+  .calendar_footer {
+    padding: 15px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .calendar_footer-price-discount {
+    justify-content: center;
+  }
+
+  .calendar_footer-price {
+    font-size: 1.2rem;
+  }
+
+  .calendar_footer-nights,
+  .calendar_footer-totalCost {
+    justify-content: center;
+  }
+
+  .calendar_footer-button {
+    text-align: center;
+    padding: 8px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-container {
+    padding: 8px;
+  }
+
+  .rdp-root {
+    --rdp-cell-size: 32px;
+    --rdp-caption-font-size: 12px;
+  }
+
+  .calendar_footer {
+    padding: 12px 14px;
+  }
+
+  .calendar_footer-price {
+    font-size: 1rem;
+  }
+
+  .calendar_footer-nights p:nth-child(2) {
+    font-size: 1.2rem;
+  }
+
+  .calendar_footer-totalCost p:nth-child(2) {
+    font-size: 1.2rem;
+  }
+}

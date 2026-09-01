@@ -1,0 +1,70 @@
+/* =====================================
+   CABINS HEADER - WildNest
+===================================== */
+
+.cabinsHead {
+  margin-top: 8rem;
+  text-align: center;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
+}
+
+.cabinsHead h1 {
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-secondary, #d4a373);
+  letter-spacing: -0.5px;
+}
+
+.cabinsHead h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--color-secondary, #d4a373);
+  margin: 0.75rem auto 0;
+  border-radius: var(--border-radius-full, 9999px);
+}
+
+.cabinsHead p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+  color: var(--color-text-secondary, #b4b4b4);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .cabinsHead {
+    margin-top: 6.5rem;
+  }
+
+  .cabinsHead h1 {
+    font-size: 1.8rem;
+  }
+
+  .cabinsHead p {
+    font-size: 0.95rem;
+    padding: 0 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabinsHead h1 {
+    font-size: 1.5rem;
+  }
+
+  .cabinsHead h1::after {
+    width: 40px;
+    height: 2px;
+  }
+
+  .cabinsHead p {
+    font-size: 0.85rem;
+  }
+}

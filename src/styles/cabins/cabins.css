@@ -1,0 +1,348 @@
+/* =====================================
+   CABINS PAGE - WildNest
+===================================== */
+
+.cabins {
+  color: var(--color-text, #d8d8d8);
+  margin-top: 4rem;
+  padding: 0 0 50px 0;
+}
+
+/* ---------- Cabins Grid ---------- */
+.cabins_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ---------- Cabin Card ---------- */
+.cabins_card {
+  list-style-type: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cabins_card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(212, 163, 115, 0.2);
+}
+
+/* ---------- Card Image ---------- */
+.cabins_card-image {
+  position: relative;
+  width: 200px;
+  min-height: 220px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cabins_card-image img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.cabins_card:hover .cabins_card-image img {
+  transform: scale(1.05);
+}
+
+/* ---------- Discount Badge ---------- */
+.card-discount-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--color-danger, #d9534f);
+  color: #ffffff;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--border-radius-full, 9999px);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
+  box-shadow: 0 2px 10px rgba(217, 83, 79, 0.3);
+}
+
+/* ---------- Card Details ---------- */
+.cabins_card-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.02);
+  min-width: 0;
+}
+
+/* ---------- Details Text ---------- */
+.cabins_card-details-txt {
+  padding: 1rem 1.25rem 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.cabins_card-details-txt p:first-child {
+  color: var(--color-secondary, #d4a373);
+  font-weight: 650;
+  font-size: 1.3rem;
+  letter-spacing: 0.3px;
+  margin-bottom: 0.2rem;
+}
+
+.cabins_card-details-txt p:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text, #d8d8d8);
+  font-size: 0.95rem;
+}
+
+.cabins_card-details-txt p:nth-child(2) svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-secondary, #d4a373);
+  flex-shrink: 0;
+}
+
+.cabins_card-details-txt p:nth-child(2) span span {
+  font-weight: 600;
+  color: var(--color-heading, #ffffff);
+}
+
+/* ---------- Price Row ---------- */
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.current-price {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--color-secondary, #d4a373);
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: var(--color-text-muted, #8d8d8d);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.nights-info {
+  color: var(--color-text-muted, #8d8d8d);
+  font-size: 0.85rem;
+}
+
+/* ---------- Details Buttons ---------- */
+.cabins_card-details-btns {
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: 0.25rem;
+}
+
+.cabins_card-details-btns a {
+  all: unset;
+  display: block;
+  padding: 0.7rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: var(--color-text, #d8d8d8);
+  width: 100%;
+  text-transform: uppercase;
+}
+
+.cabins_card-details-btns a:hover {
+  background: var(--color-secondary, #d4a373);
+  color: var(--color-background, #081b1b);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+/* ---------- Tablet (768px - 1024px) ---------- */
+@media (max-width: 1024px) {
+  .cabins_list {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .cabins_card-image {
+    width: 170px;
+    min-height: 200px;
+  }
+
+  .cabins_card-details-txt p:first-child {
+    font-size: 1.1rem;
+  }
+}
+
+/* ---------- Mobile Large (600px - 768px) ---------- */
+@media (max-width: 768px) {
+  .cabins {
+    margin-top: 2.5rem;
+
+    padding: 0 0 30px 0;
+  }
+
+  .cabins_list {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+    gap: 1.5rem;
+  }
+
+  .cabins_card {
+    flex-direction: column;
+  }
+
+  .cabins_card-image {
+    width: 100%;
+    height: 200px;
+    min-height: auto;
+  }
+
+  .cabins_card-details-txt {
+    padding: 0.9rem 1rem 0.6rem 1rem;
+  }
+
+  .cabins_card-details-txt p:first-child {
+    font-size: 1.2rem;
+  }
+
+  .cabins_card-details-txt p:nth-child(2) {
+    font-size: 0.9rem;
+  }
+
+  .current-price {
+    font-size: 1.2rem;
+  }
+
+  .cabins_card-details-btns a {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- Mobile Small (below 480px) ---------- */
+@media (max-width: 480px) {
+  .cabins {
+    margin-top: 1.5rem;
+    padding: 0 0 20px 0;
+  }
+
+  .cabins_list {
+    gap: 1rem;
+    max-width: 100%;
+  }
+
+  .cabins_card-image {
+    height: 160px;
+  }
+
+  .cabins_card-details-txt {
+    padding: 0.7rem 0.8rem 0.5rem 0.8rem;
+    gap: 0.3rem;
+  }
+
+  .cabins_card-details-txt p:first-child {
+    font-size: 1rem;
+  }
+
+  .cabins_card-details-txt p:nth-child(2) {
+    font-size: 0.8rem;
+    gap: 0.4rem;
+  }
+
+  .cabins_card-details-txt p:nth-child(2) svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .current-price {
+    font-size: 1.1rem;
+  }
+
+  .original-price {
+    font-size: 0.75rem;
+  }
+
+  .nights-info {
+    font-size: 0.75rem;
+  }
+
+  .price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .cabins_card-details-btns a {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.3px;
+  }
+
+  .card-discount-badge {
+    font-size: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+}
+
+/* ---------- Very Small (below 360px) ---------- */
+@media (max-width: 360px) {
+  .cabins_card-image {
+    height: 140px;
+  }
+
+  .cabins_card-details-txt {
+    padding: 0.5rem 0.6rem 0.4rem 0.6rem;
+  }
+
+  .cabins_card-details-txt p:first-child {
+    font-size: 0.9rem;
+  }
+
+  .cabins_card-details-txt p:nth-child(2) {
+    font-size: 0.75rem;
+  }
+
+  .current-price {
+    font-size: 1rem;
+  }
+
+  .cabins_card-details-btns a {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.6rem;
+  }
+}

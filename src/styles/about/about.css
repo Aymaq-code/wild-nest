@@ -1,0 +1,46 @@
+/* =====================================
+   ABOUT PAGE - WildNest
+===================================== */
+
+.about {
+  display: grid;
+  align-items: center;
+  gap: 4rem;
+  margin: 6rem auto;
+  padding-top: 100px;
+  min-height: 100vh;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (min-width: 1024px) {
+  .about {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .about {
+    gap: 3rem;
+    margin: 4rem auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    gap: 2rem;
+    margin: 3rem auto;
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    gap: 1.5rem;
+    margin: 2rem auto;
+    padding-top: 70px;
+  }
+}

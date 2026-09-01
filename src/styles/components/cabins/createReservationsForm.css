@@ -1,0 +1,267 @@
+/* =====================================
+   CREATE RESERVATIONS FORM - WildNest
+===================================== */
+
+.reservationForm,
+.notLoginMsg {
+  flex: 1;
+  background: var(--color-primary-gradient-btn);
+}
+
+.reservationForm .head {
+  padding: 15px 35px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.reservationForm .head_loggedin,
+.head_name {
+  color: var(--color-text-secondary, #b4b4b4);
+}
+
+.reservationForm .head_loggedin {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.head_avatar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.head_name {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ---------- Login Message ---------- */
+
+.notLoginMsg {
+  align-content: center;
+}
+
+.login-msg {
+  text-align: center;
+  color: var(--color-text-secondary, #b4b4b4);
+  font-size: 1.1rem;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.login-msg a {
+  font-weight: 700;
+  color: var(--color-secondary, #d4a373);
+  cursor: pointer;
+  transition: var(--transition-base, 0.3s ease);
+}
+
+.login-msg a:hover {
+  color: var(--color-secondary-light, #e9c9a8);
+  text-decoration: underline;
+}
+
+/* ---------- Form Styles ---------- */
+.formStyles {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin: 2rem auto;
+  padding: 0.7rem 1.5rem;
+}
+
+.formStyles-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.formStyles-group label {
+  color: var(--color-text-secondary, #b4b4b4);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.formStyles-select,
+.formStyles-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--color-heading, #ffffff);
+  font-size: 1rem;
+  transition: var(--transition-base, 0.3s ease);
+}
+
+.formStyles-select:focus,
+.formStyles-textarea:focus {
+  outline: none;
+  border-color: var(--color-secondary, #d4a373);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.formStyles-select option {
+  background: var(--color-background-dark, #32524c);
+  color: var(--color-heading, #ffffff);
+}
+
+.formStyles-textarea {
+  resize: vertical;
+  font-family: inherit;
+  min-height: 80px;
+}
+
+.formStyles-textarea::placeholder {
+  color: var(--color-text-muted, #8d8d8d);
+  opacity: 0.6;
+}
+
+.formStyles-button {
+  all: unset;
+  background: var(--color-secondary, #d4a373);
+  color: var(--color-background, #081b1b);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transition-base, 0.3s ease);
+  margin-top: 0.5rem;
+  align-self: flex-end;
+  width: fit-content;
+}
+
+.formStyles-button:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.formStyles-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.formStyles-guieMsg {
+  color: var(--color-text-secondary, #b4b4b4);
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.1rem;
+}
+
+/* ---------- Form Message ---------- */
+.formStyles-message {
+  text-align: center;
+  padding: 0.75rem;
+  border-radius: var(--border-radius-sm, 8px);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.formStyles-message.success {
+  background: rgba(63, 143, 107, 0.15);
+  color: var(--color-success, #3f8f6b);
+}
+
+.formStyles-message.error {
+  background: rgba(217, 83, 79, 0.15);
+  color: var(--color-danger, #d9534f);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1024px) {
+  .formStyles {
+    width: 90%;
+    padding: 0.7rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .reservationForm .head {
+    padding: 12px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .head_avatar {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .formStyles {
+    width: 95%;
+    padding: 0.7rem 1rem;
+    margin: 1.5rem auto;
+  }
+
+  .formStyles-group label {
+    font-size: 0.9rem;
+  }
+
+  .formStyles-select,
+  .formStyles-textarea {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .formStyles-button {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  .login-msg {
+    padding: 2rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .reservationForm .head {
+    padding: 10px 15px;
+  }
+
+  .reservationForm .head_loggedin {
+    font-size: 0.9rem;
+  }
+
+  .head_name {
+    font-size: 0.85rem;
+  }
+
+  .formStyles {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    gap: 1rem;
+  }
+
+  .formStyles-group label {
+    font-size: 0.8rem;
+  }
+
+  .formStyles-select,
+  .formStyles-textarea {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
+  .login-msg {
+    font-size: 0.9rem;
+    padding: 1.5rem 1rem;
+  }
+}

@@ -1,0 +1,23 @@
+.cabinNotFound {
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cabinNotFound-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.cabinNotFound-content h1 {
+  color: var(--color-text);
+}
+.cabinNotFound-content p {
+  color: var(--color-text-secondary);
+}
+
+.cabinNotFound-content a {
+  color: var(--color-secondary);
+}

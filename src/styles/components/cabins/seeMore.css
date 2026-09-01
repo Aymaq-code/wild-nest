@@ -1,0 +1,61 @@
+/* =====================================
+   SEE MORE - WildNest
+===================================== */
+
+.seeMore-container {
+  display: inline;
+  line-height: 1.8;
+}
+
+.seeMore-text {
+  color: var(--color-text, #d8d8d8);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.seeMore-button {
+  display: inline-block;
+  background: transparent;
+  color: var(--color-secondary, #d4a373);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  margin-left: 0.25rem;
+  transition: var(--transition-base, 0.3s ease);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.seeMore-button:hover {
+  color: var(--color-secondary-light, #e9c9a8);
+  opacity: 0.8;
+}
+
+.seeMore-button:focus-visible {
+  outline: 2px solid var(--color-secondary, #d4a373);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm, 8px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .seeMore-text {
+    font-size: 0.95rem;
+  }
+
+  .seeMore-button {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .seeMore-text {
+    font-size: 0.9rem;
+  }
+
+  .seeMore-button {
+    font-size: 0.8rem;
+  }
+}

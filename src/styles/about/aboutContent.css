@@ -1,0 +1,151 @@
+/* =====================================
+   ABOUT CONTENT - WildNest
+===================================== */
+
+.aboutContent {
+  align-self: self-start;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.title {
+  max-width: 42rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-secondary, #d4a373);
+  margin-bottom: 1.5rem;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--color-secondary, #d4a373);
+  border-radius: var(--border-radius-full, 9999px);
+  margin-top: 0.75rem;
+}
+
+.content {
+  max-width: 42rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--color-text, #d8d8d8);
+}
+
+.content p {
+  margin-bottom: 1.25rem;
+}
+
+.content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Features Section ---------- */
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.feature-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-heading, #ffffff);
+  line-height: 1.2;
+}
+
+.feature-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #8d8d8d);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1024px) {
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .content {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutContent {
+    align-self: center;
+    padding: 0 1rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+    max-width: 100%;
+  }
+
+  .title::after {
+    width: 40px;
+    height: 3px;
+  }
+
+  .content {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+
+  .about-features {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .feature-number {
+    font-size: 1.5rem;
+  }
+
+  .feature-label {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .content {
+    font-size: 0.9rem;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .feature-item {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .feature-number {
+    font-size: 1.2rem;
+  }
+}

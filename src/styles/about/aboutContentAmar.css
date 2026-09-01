@@ -1,0 +1,21 @@
+.stats-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3.5rem;
+  row-gap: 2rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-secondary-light);
+}
+
+.stat-label {
+  margin-top: -0.5rem;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--color-text);
+}

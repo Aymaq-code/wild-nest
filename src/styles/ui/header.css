@@ -1,0 +1,263 @@
+/* =====================================
+   NAVBAR - WildNest Navigation
+===================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1rem 2rem;
+  margin: 0;
+
+  background: rgba(8, 27, 27, 0.162);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  transition: var(--transition-base, 0.3s ease);
+}
+
+/* ---------- Navbar Scroll Effect ---------- */
+.navbar.scrolled {
+  background: rgba(8, 27, 27, 0.95);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Logo Container ---------- */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Navigation Links ---------- */
+.navList {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navList a {
+  position: relative;
+
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--color-heading, #ffffff);
+
+  padding: 0.5rem 0;
+
+  transition: var(--transition-fast, 0.15s ease);
+}
+
+/* ---------- Hover Effect - Underline ---------- */
+.navList a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-secondary, #d4a373);
+  transition: var(--transition-base, 0.3s ease);
+}
+
+.navList a:hover::after {
+  width: 100%;
+}
+
+.navList a:hover {
+  color: var(--color-secondary, #d4a373);
+}
+
+/* ---------- Active Link ---------- */
+.navList a.active {
+  color: var(--color-secondary, #d4a373);
+}
+
+.navList a.active::after {
+  width: 100%;
+}
+
+/* ---------- Auth Section (Avatar / Signin) ---------- */
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Mobile Menu Toggle (Hamburger) ---------- */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.navbar-toggle span {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background: var(--color-heading, #ffffff);
+  border-radius: var(--border-radius-full, 9999px);
+  transition: var(--transition-base, 0.3s ease);
+  transform-origin: center;
+}
+
+/* ---------- Hamburger Animation (Open State) ---------- */
+.navbar-toggle.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.navbar-toggle.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar-toggle.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+/* ---------- Tablet (768px - 1024px) ---------- */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0.875rem 1.5rem;
+  }
+
+  .navList {
+    gap: 1.5rem;
+  }
+
+  .navList a {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+}
+
+/* ---------- Mobile (below 768px) ---------- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+    background: rgba(8, 27, 27, 0.95);
+  }
+
+  /* Show hamburger on mobile */
+  .navbar-toggle {
+    display: flex;
+  }
+
+  /* Hide nav links by default on mobile */
+  .navList {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    max-width: 320px;
+    height: 100vh;
+    height: 100dvh;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+
+    background: rgba(8, 27, 27, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    padding: 2rem;
+    margin: 0;
+
+    transition: var(--transition-slow, 0.5s ease);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Show nav when open */
+  .navList.open {
+    right: 0;
+  }
+
+  .navList a {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    padding: 0.75rem 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .navList a::after {
+    bottom: 0.25rem;
+  }
+
+  /* Auth section on mobile */
+  .navbar-auth {
+    position: relative;
+    z-index: 1001;
+  }
+
+  /* Overlay when menu is open */
+  .navbar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-base, 0.3s ease);
+  }
+
+  .navbar-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---------- Mobile Small (below 400px) ---------- */
+@media (max-width: 400px) {
+  .navbar {
+    padding: 0.625rem 0.75rem;
+  }
+
+  .navList {
+    width: 85%;
+    gap: 2rem;
+  }
+
+  .navList a {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Prevent body scroll when menu is open ---------- */
+body.nav-open {
+  overflow: hidden;
+}

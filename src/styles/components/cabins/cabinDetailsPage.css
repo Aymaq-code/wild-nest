@@ -1,0 +1,223 @@
+/* =====================================
+   CABIN DETAILS PAGE - WildNest
+===================================== */
+
+.cabinDetailsPage {
+  padding-top: 100px;
+  padding-bottom: 4rem;
+  min-height: 100vh;
+}
+
+/* ---------- Cabin Details Layout ---------- */
+.cabinDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius-lg, 24px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Image Section ---------- */
+.cabinDetailsImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.cabinDetailsImage .cabin-image {
+  object-fit: cover;
+}
+
+.discountBadge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: var(--color-danger, #d9534f);
+  color: #ffffff;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--border-radius-full, 9999px);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(217, 83, 79, 0.3);
+  z-index: 2;
+}
+
+/* ---------- Content Panel ---------- */
+.cabinDetailsPanel {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cabinDetailsPanel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---------- Title ---------- */
+.cabinTitle .cabinNumber {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--color-secondary, #d4a373);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.cabinTitle h1 {
+  font-size: 2.5rem;
+  color: var(--color-heading, #ffffff);
+  font-weight: 800;
+}
+
+/* ---------- Description ---------- */
+.cabinDescription {
+  color: var(--color-text, #d8d8d8);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* ---------- Info Items ---------- */
+.cabinInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cabinInfoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--border-radius-sm, 8px);
+}
+
+.cabinInfoItem .infoIcon {
+  font-size: 1.5rem;
+  color: var(--color-secondary, #d4a373);
+  display: flex;
+}
+
+.cabinInfoItem div {
+  display: flex;
+  flex-direction: column;
+}
+
+.cabinInfoItem div span:first-child {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-muted, #8d8d8d);
+}
+
+.cabinInfoItem div strong {
+  font-size: 1rem;
+  color: var(--color-heading, #ffffff);
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: var(--color-text-muted, #8d8d8d);
+  font-weight: 400;
+  margin: 0 0.3rem;
+}
+
+.per-night {
+  font-weight: 400;
+  color: var(--color-text-muted, #8d8d8d);
+  font-size: 0.8rem;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1024px) {
+  .cabinDetails {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .cabinDetailsImage {
+    min-height: 350px;
+  }
+
+  .cabinDetailsPanel {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cabinDetailsPage {
+    padding-top: 80px;
+    padding-bottom: 2rem;
+  }
+
+  .cabinDetailsImage {
+    min-height: 280px;
+  }
+
+  .cabinDetailsPanel {
+    padding: 1.5rem;
+  }
+
+  .cabinTitle h1 {
+    font-size: 1.8rem;
+  }
+
+  .cabinInfo {
+    grid-template-columns: 1fr;
+  }
+
+  .cabinInfoItem {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .discountBadge {
+    top: 1rem;
+    right: 1rem;
+    padding: 0.3rem 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabinDetailsPage {
+    padding-top: 70px;
+    padding-bottom: 1.5rem;
+  }
+
+  .cabinDetailsImage {
+    min-height: 220px;
+  }
+
+  .cabinDetailsPanel {
+    padding: 1rem;
+  }
+
+  .cabinTitle h1 {
+    font-size: 1.4rem;
+  }
+
+  .cabinDescription p {
+    font-size: 0.9rem;
+  }
+
+  .cabinInfoItem div strong {
+    font-size: 0.9rem;
+  }
+}

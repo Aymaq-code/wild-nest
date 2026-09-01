@@ -1,0 +1,41 @@
+/* =====================================
+   LOGO - WildNest
+===================================== */
+
+.logo {
+  color: var(--color-heading, #ffffff);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  transition: var(--transition-base, 0.3s ease);
+  cursor: pointer;
+
+  user-select: none;
+}
+
+/* Highlight part of the logo */
+.logo .highlight {
+  color: var(--color-secondary, #d4a373);
+}
+
+/* Add a subtle glow effect on hover */
+.logo:hover {
+  text-shadow: 0 0 30px rgba(212, 163, 115, 0.2);
+}
+
+/* ---------- Mobile Responsive ---------- */
+@media (max-width: 768px) {
+  .logo {
+    font-size: 1.3rem;
+    letter-spacing: 1.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+  }
+}

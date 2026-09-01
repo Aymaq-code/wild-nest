@@ -1,0 +1,72 @@
+/* =====================================
+   CABIN BOOKING - WildNest
+===================================== */
+
+.cabinBooking {
+  margin-top: 4rem;
+  padding-bottom: 3rem;
+}
+
+.cabinBooking h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-secondary, #d4a373);
+  letter-spacing: -0.5px;
+}
+
+.cabinBooking-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 40%;
+  gap: 2rem;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1024px) {
+  .cabinBooking-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .cabinBooking h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cabinBooking {
+    margin-top: 2.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .cabinBooking h1 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cabinBooking-container {
+    padding: 1rem;
+    border-radius: var(--border-radius-md, 16px);
+  }
+}
+
+@media (max-width: 480px) {
+  .cabinBooking {
+    margin-top: 1.5rem;
+  }
+
+  .cabinBooking h1 {
+    font-size: 1.3rem;
+  }
+
+  .cabinBooking-container {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+}

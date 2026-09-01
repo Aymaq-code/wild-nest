@@ -1,0 +1,63 @@
+/* =====================================
+   AVATAR - User Profile Picture
+===================================== */
+
+.avatar {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  outline: 3px solid var(--color-primary, #558082);
+  outline-offset: 3px;
+
+  transition: var(--transition-base, 0.3s ease);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.avatar:hover {
+  outline-color: var(--color-secondary, #d4a373);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+}
+
+.avatar_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Avatar with online status (optional) ---------- */
+.avatar .status-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  background: var(--color-success, #3f8f6b);
+  border-radius: 50%;
+  border: 2px solid var(--color-background, #081b1b);
+}
+
+.avatar .status-dot.offline {
+  background: var(--color-text-muted, #8d8d8d);
+}
+
+/* ---------- Mobile Responsive ---------- */
+@media (max-width: 768px) {
+  .avatar {
+    width: 40px;
+    height: 40px;
+    outline-width: 2px;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .avatar {
+    width: 35px;
+    height: 35px;
+  }
+}
