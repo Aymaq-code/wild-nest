@@ -1,6 +1,6 @@
 # 🏕️ Wild Nest - Cabin Booking Platform
 
-![Wild Nest Banner](/public/home-lg.png)
+![Wild Nest Banner](/public/wildNest-img-1.png)
 
 ## 📖 Overview
 
