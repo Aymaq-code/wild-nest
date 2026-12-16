@@ -6,7 +6,7 @@
 
 **Wild Nest** is a full-stack cabin booking platform built with Next.js 16, React 19, and NextAuth.js. Users can browse available cabins, view details, make reservations, and manage their bookings through a modern, responsive interface.
 
-![Website Screenshot](screenshot.png) <!-- Add your screenshot here -->
+![Website Screenshot](screenshot.png) 
 
 ---
 
@@ -45,13 +45,11 @@
 
 ## 🚀 Live Demo
 
-[Live Demo URL](https://your-demo-url.com) <!-- Add your live demo URL -->
+[Live Demo URL](https://wild-nest-six.vercel.app/) 
 
 ---
 
 ## 📸 Screenshots
-
-<!-- Replace with your actual screenshots -->
 
 ### Home Page
 
